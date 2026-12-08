@@ -1,0 +1,77 @@
+[
+ {
+  "id": 0,
+  "title": "Platform",
+  "text": "NeuroVault Omega is the MVA Robotics Innovation Org research platform combining robotics, AI, quantum and biotech labs in the browser."
+ },
+ {
+  "id": 1,
+  "title": "Swarm robotics",
+  "text": "Swarm agents follow three local rules: separation avoids crowding, alignment matches heading, cohesion steers toward neighbours. No leader is needed."
+ },
+ {
+  "id": 2,
+  "title": "Reinforcement learning",
+  "text": "Q-learning updates Q(s,a) toward reward plus discounted best future value. The robot learns routes from reward alone without a map."
+ },
+ {
+  "id": 3,
+  "title": "Path planning",
+  "text": "A* search expands nodes by cost so far plus a heuristic estimate to the goal. Dijkstra uses no heuristic. Greedy best-first uses only the heuristic."
+ },
+ {
+  "id": 4,
+  "title": "Kalman filter",
+  "text": "A Kalman filter predicts with a motion model then corrects with each noisy measurement, weighting by uncertainty, giving smoother and more accurate tracking."
+ },
+ {
+  "id": 5,
+  "title": "Inverse kinematics",
+  "text": "FABRIK solves robot arm inverse kinematics by dragging the chain from the gripper to the base and back, keeping every link length fixed."
+ },
+ {
+  "id": 6,
+  "title": "Transformer attention",
+  "text": "Self-attention computes softmax of query times key transpose over root dk, then mixes value vectors. Multiple heads learn different relations."
+ },
+ {
+  "id": 7,
+  "title": "RAG",
+  "text": "Retrieval augmented generation splits documents into chunks, embeds them, retrieves the top matches for a question and gives them to an LLM as grounded context."
+ },
+ {
+  "id": 8,
+  "title": "Agentic AI",
+  "text": "An agent loops through thought, action and observation, calling tools such as search, calculators and predictive models until it can answer."
+ },
+ {
+  "id": 9,
+  "title": "Quantum computing",
+  "text": "A qubit holds amplitudes for 0 and 1. Hadamard makes superposition, CNOT creates entanglement, and measurement collapses the state with probability equal to amplitude squared."
+ },
+ {
+  "id": 10,
+  "title": "CRISPR",
+  "text": "CRISPR-Cas9 uses a 20 nucleotide guide RNA next to an NGG PAM site to cut DNA about 3 bases upstream of the PAM, enabling targeted edits."
+ },
+ {
+  "id": 11,
+  "title": "Predictive maintenance",
+  "text": "A model trained on temperature, vibration, load and battery telemetry estimates the probability of a robot fault so maintenance can be scheduled early."
+ },
+ {
+  "id": 12,
+  "title": "Raspberry Pi automation",
+  "text": "A Raspberry Pi reads sensors over GPIO, applies rules such as fan on above 60 C or stop when an obstacle is near, and logs telemetry for analytics."
+ },
+ {
+  "id": 13,
+  "title": "Power BI",
+  "text": "Power BI loads robot_telemetry.csv, models date and robot dimensions, and uses DAX measures such as fault rate and average success for dashboards."
+ },
+ {
+  "id": 14,
+  "title": "AGI",
+  "text": "Artificial general intelligence refers to systems that match humans across many tasks. Current research focuses on reasoning, memory, tool use and safe alignment."
+ }
+]

@@ -1,0 +1,9 @@
+// Load data/robot_telemetry.csv (Get Data > Text/CSV). Add calculated column + measures below.
+Date = DATEVALUE(LEFT(robot_telemetry[timestamp], 10))   // calculated column; mark a Date table via CALENDARAUTO()
+Readings = COUNTROWS(robot_telemetry)
+Fault Rate = DIVIDE(SUM(robot_telemetry[fault]), [Readings])
+Avg Success = AVERAGE(robot_telemetry[success_rate])
+Avg Temp C = AVERAGE(robot_telemetry[temp_c])
+High Risk Readings = CALCULATE([Readings], robot_telemetry[temp_c] > 60 || robot_telemetry[vibration_g] > 1.3)
+Fault Rate MoM = VAR cur = [Fault Rate] VAR prev = CALCULATE([Fault Rate], DATEADD('Calendar'[Date], -1, MONTH)) RETURN DIVIDE(cur - prev, prev)
+Health Score = 100 * (1 - [Fault Rate]) * [Avg Success]

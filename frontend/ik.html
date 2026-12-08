@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#060b16"><title>Robot Arm Lab · NeuroVault Ω</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="nv.css"></head><body>
+<header><a class="bn" href="index.html">MVA ROBOTICS INNOVATION ORG<small>NEUROVAULT Ω</small></a>
+<nav><a href="index.html">← Home</a><a href="labs.html">All labs</a><a href="pathfinding.html">Path Lab</a><a href="kalman.html">Tracker Lab</a><a href="ik.html" class="act">Arm Lab</a><a href="attention.html">Attention Lab</a><a href="quantum.html">Quantum</a><a href="rag.html">RAG &amp; Agents</a><a href="genetics.html">DNA</a><a href="dashboard.html">Dashboard</a><a href="automation.html">Pi</a><a href="brain.html">Brain 3D</a><a href="pro.html">Pro Lab ↗</a></nav></header><main>
+<h1>ROBOT ARM LAB</h1><p class="lead">Inverse kinematics answers: which joint angles put the gripper exactly where I want it? This arm solves it live with FABRIK, a fast iterative method used in robotics and animation. Move the pointer or let it sweep.</p>
+<section class="panel"><canvas id="c" width="900" height="520" style="aspect-ratio:45/26"></canvas>
+<div class="row"><label class="btn">Joints <input type="range" id="n" min="2" max="8" value="5" style="width:90px"></label><label class="btn">Link length <input type="range" id="L" min="40" max="130" value="95" style="width:90px"></label><button class="btn on" id="au">Auto sweep</button><button class="btn" id="cl">⟲ Clear trail</button></div>
+<div class="kpi" id="k"></div><p style="margin-top:10px">Each iteration drags the chain from the gripper back to the base, then forward again, keeping every link rigid. Targets beyond the dashed circle are out of reach, so the arm stretches toward them.</p></section></main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),$=id=>document.getElementById(id),W=c.width,H=c.height,B={x:W/2,y:H-30};
+let P=[],M=null,auto=true,T={x:W/2,y:200},tr=[],t=0,it=0;
+const build=()=>{const n=+$('n').value,L=+$('L').value;P=Array.from({length:n+1},(_,i)=>({x:B.x,y:B.y-i*L}))};build();$('n').oninput=$('L').oninput=build;
+$('au').onclick=()=>{auto=!auto;$('au').classList.toggle('on',auto)};$('cl').onclick=()=>tr=[];
+c.onpointermove=e=>{const r=c.getBoundingClientRect();M={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};auto=false;$('au').classList.remove('on')};
+function solve(tg){const L=+$('L').value,n=P.length-1,d=Math.hypot(tg.x-B.x,tg.y-B.y);it=0;
+ if(d>=n*L){for(let i=0;i<n;i++){const k=i*L/d;P[i+1]={x:B.x+(tg.x-B.x)*(i+1)*L/d,y:B.y+(tg.y-B.y)*(i+1)*L/d}}P[0]={...B};it=1;return}
+ for(let k=0;k<12;k++){it++;P[n]={...tg};for(let i=n-1;i>=0;i--){const dx=P[i].x-P[i+1].x,dy=P[i].y-P[i+1].y,m=Math.hypot(dx,dy)||1;P[i]={x:P[i+1].x+dx/m*L,y:P[i+1].y+dy/m*L}}
+  P[0]={...B};for(let i=0;i<n;i++){const dx=P[i+1].x-P[i].x,dy=P[i+1].y-P[i].y,m=Math.hypot(dx,dy)||1;P[i+1]={x:P[i].x+dx/m*L,y:P[i].y+dy/m*L}}
+  const e=P[n];if(Math.hypot(e.x-tg.x,e.y-tg.y)<.3)break}}
+function frame(){t+=.012;const L=+$('L').value,n=P.length-1,R=n*L;const goal=auto?{x:B.x+Math.sin(t*1.7)*R*.8,y:B.y-R*.55-Math.cos(t*1.1)*R*.4}:(M||T);T.x+=(goal.x-T.x)*.18;T.y+=(goal.y-T.y)*.18;solve(T);
+ const e=P[n];tr.push([e.x,e.y]);tr.length>160&&tr.shift();
+ x.clearRect(0,0,W,H);x.strokeStyle='#2f6bff55';x.setLineDash([6,6]);x.beginPath();x.arc(B.x,B.y,R,Math.PI,0);x.stroke();x.setLineDash([]);
+ x.strokeStyle='#3ee8ff55';x.lineWidth=2;x.beginPath();tr.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+ x.lineCap='round';for(let i=0;i<n;i++){x.strokeStyle=`hsl(${210-i*(170/n)} 90% 60%)`;x.lineWidth=16-i*(9/n);x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[i+1].x,P[i+1].y);x.stroke()}
+ P.forEach((p,i)=>{x.fillStyle=i?'#eaf2ff':'#f07a14';x.beginPath();x.arc(p.x,p.y,i?5:11,0,6.29);x.fill()});
+ x.strokeStyle='#f07a14';x.lineWidth=2;x.beginPath();x.arc(T.x,T.y,12,0,6.29);x.moveTo(T.x-18,T.y);x.lineTo(T.x+18,T.y);x.moveTo(T.x,T.y-18);x.lineTo(T.x,T.y+18);x.stroke();
+ let a=[],prev=-Math.PI/2;for(let i=0;i<n;i++){const an=Math.atan2(P[i+1].y-P[i].y,P[i+1].x-P[i].x);let d=(an-prev)*180/Math.PI;d=((d+540)%360)-180;a.push(d.toFixed(0)+'°');prev=an}
+ $('k').innerHTML=`joint angles <b>${a.join(' ')}</b> gripper error <b>${Math.hypot(e.x-T.x,e.y-T.y).toFixed(1)} px</b> FABRIK passes <b>${it}</b> reach <b>${Math.min(100,Math.hypot(T.x-B.x,T.y-B.y)/R*100|0)}%</b>`;requestAnimationFrame(frame)}
+frame();
+</script><script src="nv.js"></script><script src="nvsound.js"></script></body></html>

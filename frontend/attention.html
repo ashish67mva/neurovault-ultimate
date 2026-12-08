@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#060b16"><title>Attention Lab · NeuroVault Ω</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="nv.css"></head><body>
+<header><a class="bn" href="index.html">MVA ROBOTICS INNOVATION ORG<small>NEUROVAULT Ω</small></a>
+<nav><a href="index.html">← Home</a><a href="labs.html">All labs</a><a href="pathfinding.html">Path Lab</a><a href="kalman.html">Tracker Lab</a><a href="ik.html">Arm Lab</a><a href="attention.html" class="act">Attention Lab</a><a href="quantum.html">Quantum</a><a href="rag.html">RAG &amp; Agents</a><a href="genetics.html">DNA</a><a href="dashboard.html">Dashboard</a><a href="automation.html">Pi</a><a href="brain.html">Brain 3D</a><a href="pro.html">Pro Lab ↗</a></nav></header><main>
+<h1>ATTENTION LAB</h1><p class="lead">The core operation inside every transformer: each word asks a question (query), every word offers a key, and softmax(QKᵀ/√d) decides how much each word listens to the others. Type a sentence and explore. Weights come from fixed random projections, so this shows the mechanism, not a trained model.</p>
+<section class="panel"><div class="row"><input id="tx" class="btn" style="flex:1;min-width:220px;cursor:text" value="the robot learns to see and act" maxlength="90" aria-label="Sentence"></div>
+<canvas id="c" width="900" height="600" style="aspect-ratio:3/2;cursor:pointer"></canvas>
+<div class="row" id="hd"></div><div class="row"><label class="btn">Temperature <input type="range" id="tm" min="20" max="300" value="100" style="width:110px"></label><label class="btn"><input type="checkbox" id="cs"> Causal mask (GPT style)</label></div><div class="kpi" id="k"></div>
+<p style="margin-top:10px">Click a word, or a row, to choose the query. Low temperature makes attention sharp, and high temperature spreads it out. Entropy measures how focused the head is.</p></section></main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),$=id=>document.getElementById(id),W=c.width,D=16,DK=8;
+const sr=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const emb=(w,p)=>{const r=sr('e'+w);return Array.from({length:D},(_,i)=>(r()*2-1)*1.6+.7*(i%2?Math.cos(p/Math.pow(60,(i-1)/D)):Math.sin(p/Math.pow(60,i/D))))};
+const mat=s=>{const r=sr(s);return Array.from({length:D},()=>Array.from({length:DK},()=>(r()*2-1)*1.5))};
+const mv=(v,M)=>M[0].map((_,j)=>v.reduce((s,a,i)=>s+a*M[i][j],0));
+const WQ=[0,1,2,3].map(h=>mat('q'+h)),WK=[0,1,2,3].map(h=>mat('k'+h));let head=0,q=2,tok=[],A=[];
+function compute(){tok=$('tx').value.toLowerCase().split(/\s+/).filter(Boolean).slice(0,10);if(!tok.length)tok=['…'];q=Math.min(q,tok.length-1);const E=tok.map((w,i)=>emb(w,i)),T=+$('tm').value/100,cs=$('cs').checked;
+ const hs=head<4?[head]:[0,1,2,3];A=tok.map(()=>Array(tok.length).fill(0));
+ hs.forEach(h=>{const Qs=E.map(v=>mv(v,WQ[h])),Ks=E.map(v=>mv(v,WK[h]));tok.forEach((_,i)=>{const s=tok.map((_,j)=>cs&&j>i?-1e9:Qs[i].reduce((a,b,d)=>a+b*Ks[j][d],0)/Math.sqrt(DK)/T),m=Math.max(...s),e=s.map(v=>Math.exp(v-m)),z=e.reduce((a,b)=>a+b,0);e.forEach((v,j)=>A[i][j]+=v/z/hs.length)})});draw()}
+function draw(){const n=tok.length;x.clearRect(0,0,W,c.height);x.textAlign='center';x.font='600 15px Inter,sans-serif';
+ const gx=[];tok.forEach((_,i)=>gx.push(80+(W-160)*(n==1?.5:i/(n-1))));
+ tok.forEach((w,i)=>{if(i===q)return;const a=A[q][i];x.strokeStyle=`rgba(240,122,20,${.15+a*.85})`;x.lineWidth=1+a*16;x.beginPath();x.moveTo(gx[q],130);x.bezierCurveTo(gx[q],20,gx[i],20,gx[i],130);x.stroke()});
+ tok.forEach((w,i)=>{x.fillStyle=i===q?'#f07a14':'#13223b';x.strokeStyle=i===q?'#f07a14':'#2f6bff88';x.lineWidth=1.5;const bw=Math.max(54,w.length*10+20);x.beginPath();x.roundRect(gx[i]-bw/2,134,bw,34,10);x.fill();x.stroke();x.fillStyle=i===q?'#1a0b00':'#eaf2ff';x.fillText(w,gx[i],156)});
+ const top=200,cs=Math.min(48,(c.height-top-20)/n,(W-200)/n),lx=(W-cs*n)/2+40;x.font='12px Inter';
+ tok.forEach((w,i)=>{x.fillStyle=i===q?'#f07a14':'#93a6c2';x.textAlign='right';x.fillText(w,lx-8,top+i*cs+cs/2+4);x.save();x.translate(lx+i*cs+cs/2,top-8);x.rotate(-.6);x.textAlign='left';x.fillStyle='#93a6c2';x.fillText(w,0,0);x.restore();
+  tok.forEach((_,j)=>{const a=A[i][j];x.fillStyle=`rgba(${62+a*180|0},${232-a*110|0},255,${.08+a*.92})`;x.fillRect(lx+j*cs+1,top+i*cs+1,cs-2,cs-2);if(cs>30&&a>.04){x.fillStyle=a>.5?'#021018':'#eaf2ff';x.textAlign='center';x.fillText(a.toFixed(2),lx+j*cs+cs/2,top+i*cs+cs/2+4)}});});
+ x.strokeStyle='#f07a14';x.lineWidth=2;x.strokeRect(lx,top+q*cs,cs*n,cs);window._g={lx,top,cs};
+ const row=A[q],ent=-row.reduce((s,p)=>s+(p>1e-9?p*Math.log2(p):0),0),mx=row.indexOf(Math.max(...row));
+ $('k').innerHTML=`query <b>${tok[q]}</b> attends most to <b>${tok[mx]}</b> (${(row[mx]*100).toFixed(0)}%) entropy <b>${ent.toFixed(2)} / ${Math.log2(n).toFixed(2)} bits</b> tokens <b>${n}</b> head dim <b>${DK}</b>`}
+c.onclick=ev=>{const r=c.getBoundingClientRect(),X=(ev.clientX-r.left)*W/r.width,Y=(ev.clientY-r.top)*c.height/r.height,g=window._g,n=tok.length;
+ if(Y>=g.top&&Y<g.top+g.cs*n)q=Math.floor((Y-g.top)/g.cs);else if(Y>120&&Y<175){let b=0,bd=1e9;tok.forEach((_,i)=>{const d=Math.abs(80+(W-160)*(n==1?.5:i/(n-1))-X);if(d<bd){bd=d;b=i}});q=b}draw()};
+$('hd').innerHTML=[0,1,2,3,4].map(h=>`<button class="btn${h==0?' on':''}" data-h="${h}">${h<4?'Head '+(h+1):'Average of 4'}</button>`).join('');
+$('hd').onclick=e=>{const b=e.target.closest('button');if(!b)return;head=+b.dataset.h;[...$('hd').children].forEach(k=>k.classList.toggle('on',k===b));compute()};
+$('tx').oninput=$('tm').oninput=$('cs').onchange=compute;compute();
+</script><script src="nv.js"></script><script src="nvsound.js"></script></body></html>

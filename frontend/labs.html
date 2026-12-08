@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#060b16"><title>Labs · NeuroVault Ω</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="nv.css"></head><body>
+<header><a class="bn" href="index.html">MVA ROBOTICS INNOVATION ORG<small>NEUROVAULT Ω</small></a>
+<nav><a href="index.html">← Home</a><a href="labs.html" class="act">All labs</a><a href="pathfinding.html">Path Lab</a><a href="kalman.html">Tracker Lab</a><a href="ik.html">Arm Lab</a><a href="attention.html">Attention Lab</a><a href="quantum.html">Quantum</a><a href="rag.html">RAG &amp; Agents</a><a href="genetics.html">DNA</a><a href="dashboard.html">Dashboard</a><a href="automation.html">Pi</a><a href="brain.html">Brain 3D</a><a href="pro.html">Pro Lab ↗</a><a href="index.html#bci">BCI Lab</a></nav></header><main>
+<h1>NEUROVAULT LABS</h1><p class="lead">Every experiment in one place. All of them run live in your browser, and every page links back to the home theatre.</p>
+<div class="row" style="margin-top:14px"><input id="q" class="btn" placeholder="Search labs (e.g. eeg, robot, quantum, data)…" style="flex:1;min-width:220px;cursor:text" aria-label="Search labs"><span id="bk" style="padding:4px 12px;border-radius:99px;border:1px solid var(--l);font-size:12px;color:var(--m)">backend: checking…</span></div><p id="none" style="display:none">No lab matches that search.</p>
+<div class="cards">
+<a class="panel" href="pathfinding.html"><div class="ic">🧭</div><h3>PATH PLANNING LAB</h3><p>Watch A*, Dijkstra and greedy search explore a grid and find the route around obstacles. NEW</p></a>
+<a class="panel" href="kalman.html"><div class="ic">🎯</div><h3>KALMAN TRACKER LAB</h3><p>Fuse noisy sensor readings into a smooth estimate of a moving target. NEW</p></a>
+<a class="panel" href="ik.html"><div class="ic">🦾</div><h3>ROBOT ARM LAB</h3><p>Inverse kinematics with FABRIK: live joint angles and reach. NEW</p></a>
+<a class="panel" href="attention.html"><div class="ic">🔦</div><h3>ATTENTION LAB</h3><p>Transformer self-attention: queries, keys, softmax, heads and masks. NEW</p></a>
+<a class="panel" href="quantum.html"><div class="ic">⚛️</div><h3>QUANTUM LAB</h3><p>3-qubit state-vector simulator with gates, entanglement and measurement. NEW</p></a>
+<a class="panel" href="rag.html"><div class="ic">🧩</div><h3>RAG &amp; AGENTIC AI</h3><p>Retrieval pipeline plus a tool-using agent with a live thought/action trace. NEW</p></a>
+<a class="panel" href="genetics.html"><div class="ic">🧬</div><h3>GENETIC ENGINEERING</h3><p>DNA analysis, CRISPR guide finder and in-silico edit simulation. NEW</p></a>
+<a class="panel" href="dashboard.html"><div class="ic">📊</div><h3>ANALYTICS DASHBOARD</h3><p>Power BI-style report with slicers, plus the CSV and DAX measures. NEW</p></a>
+<a class="panel" href="automation.html"><div class="ic">🍓</div><h3>RASPBERRY PI AUTOMATION</h3><p>Virtual Pi with sensors, GPIO outputs and a rule engine. Python code included. NEW</p></a>
+<a class="panel" href="brain.html"><div class="ic">🧠</div><h3>3D HUMAN BRAIN</h3><p>Explore a 430k-vertex brain model: slice it, see 10-20 EEG sites on the cortex, and watch live band power. NEW</p></a>
+<a class="panel" href="pro.html"><div class="ic">🧪</div><h3>PRO LAB</h3><p>The advanced NeuroVault research workspace.</p></a>
+<a class="panel" href="index.html#bci"><div class="ic">🧠</div><h3>BCI LAB</h3><p>EEG acquisition, filtering, band power and motor-imagery decoding.</p></a>
+<a class="panel" href="index.html#swarm"><div class="ic">🐝</div><h3>SWARM ROBOTICS</h3><p>Flocking agents with separation, alignment and cohesion.</p></a>
+<a class="panel" href="index.html#rl"><div class="ic">🤖</div><h3>REINFORCEMENT LEARNING</h3><p>A Q-learning robot learns a gridworld from reward alone.</p></a>
+<a class="panel" href="index.html#deep"><div class="ic">🌀</div><h3>DEEP LEARNING</h3><p>A neural network learns to separate two spiral arms.</p></a>
+<a class="panel" href="index.html#fusion"><div class="ic">🧬</div><h3>VISION + LANGUAGE FUSION</h3><p>Face, text and EEG fused into one affect estimate.</p></a>
+</div></main><footer>MVA Robotics Innovation Organization · Tech India</footer><script>
+const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.cards a.panel')];
+$('q').oninput=()=>{const t=$('q').value.toLowerCase().trim();let n=0;cards.forEach(c=>{const ok=!t||c.textContent.toLowerCase().includes(t);c.style.display=ok?'':'none';n+=ok});$('none').style.display=n?'none':''};
+fetch('/api/health').then(r=>r.ok?r.json():Promise.reject()).then(h=>{$('bk').textContent='backend: online · board '+h.board+' · '+h.clients+' client(s)';$('bk').style.color='#5dffb0'}).catch(()=>{$('bk').textContent='backend: offline (static mode)';$('bk').style.color='#f07a14'});
+</script><script src="nv.js"></script><script src="nvsound.js"></script></body></html>

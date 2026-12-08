@@ -1,0 +1,8 @@
+services:
+  neurovault:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    ports: ["8000:8000"]
+    environment: {BOARD: synthetic, PRO_SOURCE: sim, NV_LINE_HZ: "50"}   # BOARD: cyton | ganglion | muse_2 ... ; PRO_SOURCE: sim | hub | serial | lsl
+    # USB dongle (OpenBCI Cyton): uncomment, set BOARD=cyton and SERIAL_PORT=/dev/ttyUSB0
+    # devices: ["/dev/ttyUSB0:/dev/ttyUSB0"]
+    volumes: ["./recordings:/app/backend/recordings"]
