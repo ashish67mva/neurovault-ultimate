@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from brainflow.board_shim import BoardShim, BrainFlowInputParams, BoardIds
 from dsp import resample_chunk, bandpowers, TARGET_FS
@@ -59,6 +60,17 @@ async def life(app):
     t.cancel(); pro.stop(); hub.close()
 
 app = FastAPI(title="NeuroVault BCI", lifespan=life)
+
+# Public static frontend hosted separately on Vercel.
+# Credentials are disabled; API access remains controlled by backend routes.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(pro.router, prefix="/pro")
 app.include_router(lab.router, prefix="/lab")
 app.mount("/src/ml_lab", StaticFiles(directory=Path(__file__).parent / "ml_lab"), name="mlsrc")  # readable source for the web pages

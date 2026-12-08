@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#060b16"><title>Labs · NeuroVault Ω</title>
+<!DOCTYPE html><html lang="en"><head>
+<script src="/nv-config.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#060b16"><title>Labs · NeuroVault Ω</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="nv.css"></head><body>
 <header><a class="bn" href="index.html">MVA ROBOTICS INNOVATION ORG<small>NEUROVAULT Ω</small></a>
 <nav><a href="index.html">← Home</a><a href="labs.html" class="act">All labs</a><a href="pathfinding.html">Path Lab</a><a href="kalman.html">Tracker Lab</a><a href="ik.html">Arm Lab</a><a href="attention.html">Attention Lab</a><a href="quantum.html">Quantum</a><a href="rag.html">RAG &amp; Agents</a><a href="genetics.html">DNA</a><a href="dashboard.html">Dashboard</a><a href="automation.html">Pi</a><a href="brain.html">Brain 3D</a><a href="pro.html">Pro Lab ↗</a><a href="index.html#bci">BCI Lab</a></nav></header><main>
@@ -24,5 +25,5 @@
 </div></main><footer>MVA Robotics Innovation Organization · Tech India</footer><script>
 const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.cards a.panel')];
 $('q').oninput=()=>{const t=$('q').value.toLowerCase().trim();let n=0;cards.forEach(c=>{const ok=!t||c.textContent.toLowerCase().includes(t);c.style.display=ok?'':'none';n+=ok});$('none').style.display=n?'none':''};
-fetch('/api/health').then(r=>r.ok?r.json():Promise.reject()).then(h=>{$('bk').textContent='backend: online · board '+h.board+' · '+h.clients+' client(s)';$('bk').style.color='#5dffb0'}).catch(()=>{$('bk').textContent='backend: offline (static mode)';$('bk').style.color='#f07a14'});
+fetch(window.NV_API_BASE+'/api/health').then(r=>r.ok?r.json():Promise.reject()).then(h=>{$('bk').textContent='backend: online · board '+h.board+' · '+h.clients+' client(s)';$('bk').style.color='#5dffb0'}).catch(()=>{$('bk').textContent='backend: offline (static mode)';$('bk').style.color='#f07a14'});
 </script><script src="nv.js"></script><script src="nvsound.js"></script></body></html>

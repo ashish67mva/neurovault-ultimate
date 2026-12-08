@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head>
+<script src="/nv-config.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NeuroVault Pro · Neuro-signal workstation</title>
 <style>
 :root{--bg:#060b16;--l:#1d2f4d;--t:#eaf2ff;--m:#93a6c2;--o:#f07a14;--c:#3ee8ff;--g:#5dffb0;color-scheme:dark}
@@ -37,11 +38,11 @@ video{width:100%;border-radius:8px;border:1px solid var(--l);transform:scaleX(-1
 <section class="p"><h3>FUSED AFFECT (EEG + face + text)</h3><canvas id="va" width="300" height="300" style="max-width:300px"></canvas><div class="big" id="af">–</div><div class="m" id="ai"></div></section>
 </main>
 <script>
-const $=id=>document.getElementById(id),api=(p,b)=>fetch('/pro/api/'+p,{method:b?'POST':'GET',headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined}).then(r=>r.json());
+const $=id=>document.getElementById(id),api=(p,b)=>fetch(window.NV_API_BASE+'/pro/api/'+p,{method:b?'POST':'GET',headers:{'content-type':'application/json'},body:b?JSON.stringify(b):undefined}).then(r=>r.json());
 const BN=['delta','theta','alpha','beta','gamma'],pos=[[-.3,.82],[.3,.82],[-.5,.1],[.5,.1],[-.42,-.4],[.42,-.4],[-.18,-.8],[.18,-.8]];
 let ws,CH=[],FS=250,buf=[],last=null,rec=false,toks=[];
 $('bands').innerHTML=BN.map(b=>`<div class="br"><b>${b}</b><div class="bar"><i id="b_${b}"></i></div><span id="bt_${b}"></span></div>`).join('');
-function connect(){ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/pro/ws');ws.onopen=()=>{$('conn').textContent='● live';$('conn').className='pill ok'};ws.onclose=()=>{$('conn').textContent='disconnected';$('conn').className='pill bad';setTimeout(connect,1500)};ws.onmessage=e=>frame(JSON.parse(e.data))}
+function connect(){ws=new WebSocket(window.NV_WS_BASE+'/pro/ws');ws.onopen=()=>{$('conn').textContent='● live';$('conn').className='pill ok'};ws.onclose=()=>{$('conn').textContent='disconnected';$('conn').className='pill bad';setTimeout(connect,1500)};ws.onmessage=e=>frame(JSON.parse(e.data))}
 function frame(f){last=f;FS=f.fs;CH=f.ch;$('src').textContent='source: '+f.source+' · '+FS+' Hz';$('rec').classList.toggle('on',f.recording);
  if(buf.length!=CH.length)buf=CH.map(()=>[]);f.chunk.forEach((r,i)=>{buf[i].push(...r);if(buf[i].length>FS*4)buf[i].splice(0,buf[i].length-FS*4)});
  BN.forEach(b=>{$('b_'+b).style.width=Math.min(100,f.bands[b]*140)+'%';$('bt_'+b).textContent=(f.bands[b]*100).toFixed(0)+'%'});

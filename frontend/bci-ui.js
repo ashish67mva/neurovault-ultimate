@@ -8,7 +8,7 @@ const win=c=>{const o=new Float32Array(NW);for(let i=0;i<NW;i++)o[i]=disp[c][(dp
 g('bcSc').innerHTML=['neutral','relaxed','focused','eyes','left','right'].map(k=>`<button class="btn sb" data-s="${k}">${k==='eyes'?'eyes closed':k==='left'?'imagine L hand':k==='right'?'imagine R hand':k}</button>`).join('');
 g('bcSc').onclick=e=>{const k=e.target.dataset.s;if(k&&src==='sim'&&!cal){sim.set(k);mark()}};const mark=()=>document.querySelectorAll('.sb').forEach(b=>b.classList.toggle('on',b.dataset.s===sim.state));mark();
 g('bcSrc').onchange=()=>{src=g('bcSrc').value;if(src==='sim'&&ws){ws.close();ws=null}g('bcSt').textContent=src==='sim'?'Simulator running.':'Enter backend URL and press Connect.'};
-g('bcConn').onclick=()=>{if(src!=='ws'){g('bcSt').textContent='Select the hardware source first.';return}try{ws&&ws.close();const wsUrl=g('bcWs').value.trim() || `${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/ws`;
+g('bcConn').onclick=()=>{if(src!=='ws'){g('bcSt').textContent='Select the hardware source first.';return}try{ws&&ws.close();const wsUrl=g('bcWs').value.trim() || window.NV_WS_BASE+'/ws';
 ws=new WebSocket(wsUrl);
  ws.onopen=()=>g('bcSt').textContent='Backend connected, streaming.';ws.onerror=()=>g('bcSt').textContent='Connection failed. Is the backend running? (see README)';ws.onclose=()=>{if(src==='ws')g('bcSt').textContent='Backend disconnected.'};
  ws.onmessage=m=>{const d=JSON.parse(m.data);if(!d.data)return;if(d.board)g('bcSt').textContent='Board: '+d.board+' · '+d.data.length+' ch';const n=d.data[0].length;for(let i=0;i<n;i++)push(C.CH.map((_,c)=>d.data[c]?d.data[c][i]:0))}}catch(e){g('bcSt').textContent='Bad URL'}};

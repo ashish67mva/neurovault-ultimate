@@ -25,3 +25,8 @@ Thumbs.db
 dist/
 build/
 .vercel/
+
+# Local NeuroVault patch backups
+frontend_backup/
+*.pre-vercel.bak
+patch_neurovault.py
